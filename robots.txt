@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.degelsamehotel.com/sitemap.xml
+Sitemap: https://ahmdnassirali-prog.github.io/degelsame-hotel/sitemap.xml

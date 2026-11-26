@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.degelsamehotel.com/</loc><priority>1.0</priority></url>
-  <url><loc>https://www.degelsamehotel.com/rooms.html</loc><priority>0.9</priority></url>
-  <url><loc>https://www.degelsamehotel.com/contact.html</loc><priority>0.9</priority></url>
-  <url><loc>https://www.degelsamehotel.com/about.html</loc><priority>0.6</priority></url>
-  <url><loc>https://www.degelsamehotel.com/gallery.html</loc><priority>0.6</priority></url>
+  <url><loc>https://ahmdnassirali-prog.github.io/degelsame-hotel/</loc><priority>1.0</priority></url>
+  <url><loc>https://ahmdnassirali-prog.github.io/degelsame-hotel/rooms.html</loc><priority>0.9</priority></url>
+  <url><loc>https://ahmdnassirali-prog.github.io/degelsame-hotel/contact.html</loc><priority>0.9</priority></url>
+  <url><loc>https://ahmdnassirali-prog.github.io/degelsame-hotel/about.html</loc><priority>0.6</priority></url>
+  <url><loc>https://ahmdnassirali-prog.github.io/degelsame-hotel/gallery.html</loc><priority>0.6</priority></url>
 </urlset>
