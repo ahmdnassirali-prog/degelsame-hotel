@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"Degelsame Hotel","alternateName":"Degel Same Hotel","slogan":"Hotel, Coffee, Restaurant","url":"https://ahmdnassirali-prog.github.io/degelsame-hotel/","telephone":"573222","image":["https://ahmdnassirali-prog.github.io/degelsame-hotel/assets/img/exterior.webp","https://ahmdnassirali-prog.github.io/degelsame-hotel/assets/img/room-deluxe.webp","https://ahmdnassirali-prog.github.io/degelsame-hotel/assets/img/reception.webp"],"logo":"https://ahmdnassirali-prog.github.io/degelsame-hotel/assets/img/logo-gold.png","address":{"@type":"PostalAddress","streetAddress":"Jigjiga Yar, Goolada Hoose, 26 June District","addressLocality":"Hargeisa","addressCountry":"Somaliland"},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Free Wi-Fi","value":true},{"@type":"LocationFeatureSpecification","name":"Breakfast","value":true},{"@type":"LocationFeatureSpecification","name":"Minibar","value":true},{"@type":"LocationFeatureSpecification","name":"Bathtub","value":true},{"@type":"LocationFeatureSpecification","name":"Cable TV","value":true},{"@type":"LocationFeatureSpecification","name":"Restaurant","value":true},{"@type":"LocationFeatureSpecification","name":"Coffee","value":true}],"containsPlace":[{"@type":"Restaurant","name":"Degelsame Hotel Restaurant"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0b1110;--ink2:#111a18;--ink3:#18231f;--ink4:#22302b;--gold:#e9b949;--gold2:#c99a2e;--cream:#f4efe4;--mute:#9fa9a4;--line:rgba(244,239,228,.12);--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -330,6 +330,15 @@ body{font-family:Montserrat,system-ui,sans-serif;font-size:16px}
 
 
 /* ===== Degelsame additions ===== */
+.h2,.hero h1,.cta .h2,.offer h2,.tc h3,.loc h3{text-transform:none!important;letter-spacing:0!important;font-weight:500}
+.hero h1{font-size:clamp(2.8rem,6.6vw,6rem);line-height:1.08}
+.h2{font-size:clamp(2.3rem,4.4vw,3.8rem)}
+.tc h3{font-size:1.75rem}
+.offer h2{font-size:clamp(2rem,3.2vw,2.9rem)}
+@media(max-width:600px){.hero h1{font-size:2.5rem}}
+
+.hero h1 .line.gold{color:var(--gold);font-weight:700}
+@media(max-width:600px){.hero h1 .line{display:block}.hero h1 .line+.line::before{content:none}}
 @media(max-width:600px){.hero .line>span{display:inline;transform:none;animation:none}.hero h1{font-size:2.1rem}}
 .logo-crest{height:30px}
 .orn{width:84px;height:48px}
@@ -372,8 +381,8 @@ body{font-family:Montserrat,system-ui,sans-serif;font-size:16px}
 <section class="hero">
   <div class="hero-bg" id="hbg"><img src="assets/img/room-deluxe.webp" alt="The Deluxe Room at Degelsame Hotel with gold walls and carved wood" fetchpriority="high"></div>
   <div class="hero-copy" id="hcopy"><div class="wrap">
-    <p class="kick fade">Soo dhawoow · Welcome to Degelsame</p>
-    <h1 class="serif"><span class="line"><span>Rooms, coffee and</span></span> <span class="line"><span>a good table</span></span></h1>
+    <p class="kick fade">Soo dhawoow · Degelsame Hotel</p>
+    <h1 class="serif"><span class="line"><span>Welcome to</span></span> <span class="line gold"><span>Pure Luxury &amp; Comfort</span></span></h1>
     <p class="lead fade">A hotel, a coffee house and a restaurant under one roof at Jigjiga Yar, Goolada Hoose, in Hargeisa.</p>
     <p class="fade hero-act"><button class="btn btn-gold" data-book>Book your stay</button><a class="chip" href="tel:573222" style="text-decoration:none">Front desk · 573222</a></p>
   </div></div>
@@ -409,14 +418,14 @@ body{font-family:Montserrat,system-ui,sans-serif;font-size:16px}
 
 <section class="rooms" id="rooms">
   <div class="wrap rtop">
-    <div class="r shead"><span class="orn" aria-hidden="true"></span><p class="kick">Our rooms</p><h2 class="h2 serif">Choose how you stay</h2><p class="sub">Deluxe, VIP and Single rooms, for a night, a week or a season. The front desk confirms availability and the rate.</p></div>
+    <div class="r shead"><span class="orn" aria-hidden="true"></span><p class="kick">Our rooms</p><h2 class="h2 serif">Choose How You Stay</h2><p class="sub">Deluxe, VIP and Single rooms, for a night, a week or a season. The front desk confirms availability and the rate.</p></div>
   </div>
   <div class="wrap">
     <div class="offer feat r">
       <div class="offer-img"><img src="assets/img/room-deluxe.webp" alt="The Deluxe Room with a large bed, carved wood and a sitting area by the window" loading="lazy"></div>
       <div class="offer-tx">
         <p class="kick">Deluxe Room</p>
-        <h2 class="serif">Gold walls, carved wood and a seat by the window</h2>
+        <h2 class="serif">Gold Walls, Carved Wood &amp; a Seat by the Window</h2>
         <div class="tags"><i>Bathtub</i><i>Shower</i><i>Hairdryer</i><i>Desk</i><i>TV</i><i>Cable TV</i><i>Minibar</i><i>Breakfast</i><i>Free Wi-Fi</i></div>
         <div style="display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-top:.4rem"><button class="btn btn-gold" data-book="Deluxe Room">Book the Deluxe Room</button><small style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.15rem">Rate on request</small></div>
       </div>
@@ -424,13 +433,13 @@ body{font-family:Montserrat,system-ui,sans-serif;font-size:16px}
     <div class="tcards">
       <article class="tc r"><img src="assets/img/mark-gold.png" alt="" width="64" height="36"><h3 class="serif">VIP Room</h3><p>Spacious rooms, with special rates and amenities for longer-term stays.</p><div class="ft"><small>Photos &amp; rate on request</small><button class="btn btn-line" data-book="VIP Room">Select</button></div></article>
       <article class="tc r"><img src="assets/img/mark-gold.png" alt="" width="64" height="36"><h3 class="serif">Single Room</h3><p>A room for one guest, for business trips and short visits.</p><div class="ft"><small>Photos &amp; rate on request</small><button class="btn btn-line" data-book="Single Room">Select</button></div></article>
-      <article class="tc r"><img src="assets/img/mark-gold.png" alt="" width="64" height="36"><h3 class="serif">Stay longer, pay less</h3><p>Weeks or months: ask about special rates for extended stays, including VIP rooms.</p><div class="ft"><small>Special long-stay rates</small><button class="btn btn-line" data-book="Long stay">Ask</button></div></article>
+      <article class="tc r"><img src="assets/img/mark-gold.png" alt="" width="64" height="36"><h3 class="serif">Stay Longer, Pay Less</h3><p>Weeks or months: ask about special rates for extended stays, including VIP rooms.</p><div class="ft"><small>Special long-stay rates</small><button class="btn btn-line" data-book="Long stay">Ask</button></div></article>
     </div>
   </div>
 </section>
 
 <section id="dining" style="padding-top:2rem"><div class="wrap">
-  <div class="r shead"><span class="orn" aria-hidden="true"></span><p class="kick">Coffee &amp; restaurant</p><h2 class="h2 serif">Burgers, fries and fresh juice</h2><p class="sub">Degelsame is a coffee house and a restaurant as well as a hotel. Ask at reception for today's menu.</p></div>
+  <div class="r shead"><span class="orn" aria-hidden="true"></span><p class="kick">Coffee &amp; restaurant</p><h2 class="h2 serif">Burgers, Fries &amp; Fresh Juice</h2><p class="sub">Degelsame is a coffee house and a restaurant as well as a hotel. Ask at reception for today's menu.</p></div>
   <div class="dine2">
     <div class="pane r"><img src="assets/img/dining.webp" alt="A burger with fries and fresh juice from the Degelsame kitchen" loading="lazy"><span class="cap">From the kitchen</span></div>
     <div class="pane r"><img src="assets/img/reception.webp" alt="The carved wood reception desk under warm lights" loading="lazy"><span class="cap">Reception</span></div>
@@ -438,7 +447,7 @@ body{font-family:Montserrat,system-ui,sans-serif;font-size:16px}
 </div></section>
 
 <section id="hall" style="background:var(--ink2);border-top:1px solid var(--line)"><div class="wrap">
-  <div class="r shead"><span class="orn" aria-hidden="true"></span><p class="kick">The hall</p><h2 class="h2 serif">A hall dressed in gold</h2><p class="sub">On 18 May 2025, Somaliland's national day, the team dressed the hall with flags and balloons and laid a table for guests. Planning a gathering of your own? Ask the front desk.</p></div>
+  <div class="r shead"><span class="orn" aria-hidden="true"></span><p class="kick">The hall</p><h2 class="h2 serif">A Hall Dressed in Gold</h2><p class="sub">On 18 May 2025, Somaliland's national day, the team dressed the hall with flags and balloons and laid a table for guests. Planning a gathering of your own? Ask the front desk.</p></div>
   <div class="hallg">
     <div class="pane r"><img src="assets/img/hall-sign.webp" alt="The Degel Same Hotel sign in the hall with flags and balloons" loading="lazy"><span class="cap">18 May 2025</span></div>
     <div class="pane r"><img src="assets/img/team.webp" alt="The Degelsame team in the hall on 18 May 2025" loading="lazy" style="object-position:50% 70%"><span class="cap">The Degelsame team</span></div>
@@ -451,7 +460,7 @@ body{font-family:Montserrat,system-ui,sans-serif;font-size:16px}
     <div class="offer-img"><img src="assets/img/exterior.webp" alt="The two striped towers of Degelsame Hotel with palms at the entrance" loading="lazy" style="object-position:50% 35%"></div>
     <div class="offer-tx">
       <p class="kick">Offices for rent · Xafiisyo kiro ah</p>
-      <h2 class="serif">Office space in the building, ready for your business</h2>
+      <h2 class="serif">Office Space Ready for Your Business</h2>
       <ul class="bil">
         <li><b>A strategic address</b><span>Meel istiraatiiji ah</span></li>
         <li><b>Clean, comfortable space</b><span>Goob raaxo leh oo hufan</span></li>
@@ -478,7 +487,7 @@ body{font-family:Montserrat,system-ui,sans-serif;font-size:16px}
 </div></section>
 
 <section id="visit"><div class="wrap">
-  <div class="r shead"><span class="orn" aria-hidden="true"></span><p class="kick">Visit &amp; contact</p><h2 class="h2 serif">Talk to the front desk</h2></div>
+  <div class="r shead"><span class="orn" aria-hidden="true"></span><p class="kick">Visit &amp; contact</p><h2 class="h2 serif">Talk to the Front Desk</h2></div>
   <div class="lr">
     <div class="card r">
       <p class="kick">Front desk</p>
@@ -489,14 +498,14 @@ body{font-family:Montserrat,system-ui,sans-serif;font-size:16px}
     </div>
     <div class="card loc r">
       <div class="pane"><img src="assets/img/exterior.webp" alt="Degelsame Hotel's striped towers" loading="lazy" style="object-position:50% 30%"></div>
-      <div class="in"><h3 class="serif" style="font-size:1.7rem;font-weight:500;text-transform:uppercase;letter-spacing:.04em">Jigjiga Yar, Goolada Hoose</h3><p style="color:var(--mute);margin:.3rem 0 1.4rem">26 June District, Hargeisa, Somaliland</p><a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=Degelsame%20Hotel%20Jigjiga%20Yar%20Hargeisa" target="_blank" rel="noopener">Get directions ↗</a></div>
+      <div class="in"><h3 class="serif" style="font-size:1.9rem;font-weight:500">Jigjiga Yar, Goolada Hoose</h3><p style="color:var(--mute);margin:.3rem 0 1.4rem">26 June District, Hargeisa, Somaliland</p><a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=Degelsame%20Hotel%20Jigjiga%20Yar%20Hargeisa" target="_blank" rel="noopener">Get directions ↗</a></div>
     </div>
   </div>
 </div></section>
 
 <section class="cta"><div class="wrap r">
   <p class="kick">Book direct</p>
-  <h2 class="h2 serif">Your room is waiting</h2>
+  <h2 class="h2 serif">Your Room Is Waiting</h2>
   <p class="sub">Send your dates in under a minute and get a booking reference. The front desk confirms availability and your rate.</p>
   <div class="row"><button class="btn btn-gold" data-book>Book your stay →</button><a class="btn btn-line" href="tel:573222">Call 573222</a></div>
 </div></section>
