@@ -22,7 +22,7 @@
   /* ---- contact channels: show only what is configured ----------------- */
   $$('[data-wa]').forEach(function (a) {
     if (!digits(C.whatsapp)) { a.hidden = true; return; }
-    a.href = waLink(a.getAttribute('data-wa') || 'Hello Degelsame Hotel, I would like to ask about a stay.');
+    a.href = waLink(a.getAttribute('data-wa') || "Hello, I'd like to check room availability and rates at Degelsame Hotel.");
     a.hidden = false;
   });
   $$('[data-email]').forEach(function (a) {

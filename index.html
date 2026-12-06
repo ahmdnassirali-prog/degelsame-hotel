@@ -686,7 +686,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(lb.classList.contains('op
 $('#qf').addEventListener('submit',e=>{e.preventDefault();const q=e.target;if(q.in.value&&q.out.value&&q.out.value<=q.in.value){q.out.setCustomValidity('Check-out must be after check-in');q.reportValidity();q.out.setCustomValidity('');return}openBk(q.room.value,{in:q.in.value,out:q.out.value,ad:q.ad.value,rm:q.rm.value})});
 
 /* WhatsApp enquiry buttons: shown only when a number is set in assets/js/config.js */
-if(WA){const q=encodeURIComponent("Hello Degelsame Hotel, I have a question about staying with you.");
+if(WA){const q=encodeURIComponent("Hello, I'd like to check room availability and rates at Degelsame Hotel.");
  $$('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+q;a.hidden=false});
  const wf=$('.wa-float');const tw=()=>wf.classList.toggle('show',scrollY>innerHeight*.8);addEventListener('scroll',tw,{passive:true});tw();}
 load();paint();
