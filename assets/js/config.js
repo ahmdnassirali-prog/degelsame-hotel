@@ -11,7 +11,7 @@ window.DEGELSAME = {
   phoneDisplay: '573222',
   phoneTel: '573222',          // add the full international form when known, e.g. '+252...'
 
-  whatsapp: '',                // international digits only, e.g. '2526XXXXXXX'. Enables the WhatsApp buttons.
+  whatsapp: '252638774429',    // 063 877 4429 (supplied 6 Dec 2026). International digits only. Enables the WhatsApp buttons.
   email: '',                   // e.g. 'reservations@degelsamehotel.com'. Enables the email buttons.
 
   /* Optional: an HTTPS form endpoint that accepts JSON (for example a
