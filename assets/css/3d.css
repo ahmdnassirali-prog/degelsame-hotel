@@ -1,0 +1,142 @@
+/* Degelsame Hotel: 3D concept layer.
+   Each [data-pin] section gets --p (0 → 1) from hotel3d.js as you scroll through it.
+   CSS turns --p into the choreography; the corridor and gallery ring are driven from JS. */
+
+.h3,.doors,.fan,.cor,.ringsec{padding:0;position:relative}
+[data-pin]>.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+
+/* ===== 1. Hero: the 3D towers ===== */
+.h3{height:320vh;background:#120d14}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#1d2744 0%,#56385a 42%,#d98a4c 76%,#f2c07a 100%)}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#03050c 0%,#0b0e1f 48%,#24172a 82%,#3a2230 100%);opacity:var(--n,0)}
+.h3-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;opacity:0;transition:opacity .6s}
+.no3d .h3-fallback{opacity:1}
+#towers{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s var(--ease)}
+#towers.on{opacity:1}
+.h3-vig{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,7,12,.78) 0%,rgba(8,7,12,.3) 42%,transparent 66%),linear-gradient(0deg,rgba(11,9,12,.9) 0%,transparent 34%);opacity:clamp(0,calc(1 - var(--p,0)*2.5),1)}
+.h3-copy{position:absolute;left:0;right:0;z-index:3;pointer-events:none}
+.h3-copy .wrap>*{pointer-events:auto}
+.h3.past .h3-copy.c1,.h3.past .qbar{visibility:hidden}
+.c1{bottom:160px;opacity:clamp(0,calc(1 - var(--p,0)*5.5),1);transform:translateY(calc(var(--p,0)*-160px))}
+.c1 h1{font-size:clamp(3rem,7.6vw,7rem);line-height:.92;margin:1rem 0 1.2rem;max-width:12ch}
+.c1 h1 em{color:var(--gold);font-style:italic}
+.c1 .lead{max-width:33rem;color:#ece5d8;font-size:1.08rem}
+.h3-cta{display:flex;gap:1.6rem;align-items:center;margin-top:1.7rem;flex-wrap:wrap}
+.scrollhint{display:inline-flex;align-items:center;gap:.75rem;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:#dcd4c4}
+.scrollhint i{width:22px;height:36px;border:1.5px solid rgba(244,239,228,.5);border-radius:12px;position:relative}
+.scrollhint i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--gold);animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{50%{transform:translateY(9px);opacity:.3}}
+.c2{top:50%;transform:translateY(-50%)}
+.c3{bottom:7%}
+.c3 .wrap{padding:2.4rem 0;background:radial-gradient(closest-side,rgba(8,6,10,.72),transparent)}
+.bigline{font-size:clamp(2.4rem,6vw,5.4rem);line-height:1;max-width:15ch;text-shadow:0 6px 40px rgba(0,0,0,.55)}
+.bigline em{color:var(--gold)}
+.c2{opacity:clamp(0,min(calc((var(--p,0) - .26)*9),calc((.5 - var(--p,0))*9)),1)}
+.c3{opacity:clamp(0,min(calc((var(--p,0) - .62)*9),calc((.86 - var(--p,0))*9)),1);text-align:center}
+.c3 .bigline{margin-inline:auto;text-shadow:0 4px 30px rgba(0,0,0,.85),0 0 60px rgba(0,0,0,.6)}
+.c3 small{display:block;margin-top:1.2rem;font:600 .74rem/1 Inter,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.h3-flash{position:absolute;inset:0;background:#120b07;opacity:clamp(0,calc((var(--p,0) - .9)*11),1);pointer-events:none;z-index:4}
+.h3 .qbar{z-index:5;opacity:clamp(0,calc(1 - var(--p,0)*7),1)}
+@media(max-width:900px){.c1{bottom:118px}.c1 h1{font-size:clamp(2.6rem,12vw,3.4rem)}.c1 .lead{font-size:1rem}.h3-cta .btn{display:none}.h3-cta{margin-top:1rem}
+ .c2{top:auto;bottom:120px;transform:none}.c3{bottom:120px}.c2 .wrap,.c3 .wrap{padding:2rem 0;background:radial-gradient(closest-side,rgba(8,6,10,.78),transparent)}.bigline{font-size:clamp(2rem,9vw,2.8rem)}.h3-vig{background:linear-gradient(0deg,rgba(8,7,12,.92) 0%,rgba(8,7,12,.55) 40%,transparent 70%)}}
+
+/* ===== 2. The doors open on the Deluxe Room ===== */
+.doors{height:260vh;background:#120b07}
+.doors .stage{perspective:1500px;perspective-origin:50% 45%;--o:clamp(0,calc((var(--p,0) - .08)*2.1),1);--a:clamp(0,calc((var(--p,0) - .56)*4.5),1)}
+.room3d{position:absolute;inset:0;transform:scale(calc(1.2 - var(--o)*.2));filter:brightness(calc(.25 + var(--o)*.75))}
+.room3d img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.room3d::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,7,5,.9) 0%,rgba(10,7,5,.6) 48%,transparent 78%),linear-gradient(0deg,rgba(10,7,5,.85),transparent 45%);opacity:var(--a)}
+.door{position:absolute;top:0;bottom:0;width:50.2%;box-shadow:inset 0 0 140px rgba(0,0,0,.7);background:
+ radial-gradient(120% 60% at 50% 38%,rgba(255,190,110,.14),transparent 60%),
+ repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 2px,transparent 2px 9px,rgba(255,220,170,.06) 9px 11px,transparent 11px 17px),
+ linear-gradient(90deg,#3a1f0d,#5b3317 50%,#3a1f0d)}
+.door.l{left:0;transform-origin:0 50%;transform:rotateY(calc(var(--o)*96deg))}
+.door.r{right:0;transform-origin:100% 50%;transform:rotateY(calc(var(--o)*-96deg))}
+.door::before{content:"";position:absolute;inset:7% 13%;border:2px solid rgba(233,185,73,.55);border-radius:4px;box-shadow:inset 0 0 0 12px rgba(0,0,0,.2),inset 0 0 0 14px rgba(233,185,73,.25)}
+.door::after{content:"";position:absolute;left:50%;top:24%;width:42%;aspect-ratio:55/31;transform:translateX(-50%);background:url(../img/mark-gold.png) center/contain no-repeat;opacity:.9}
+.door i{position:absolute;top:50%;width:10px;height:120px;margin-top:-60px;border-radius:6px;background:linear-gradient(180deg,#f6d27a,#b8862a);box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.door.l i{right:4%}.door.r i{left:4%}
+.d-pre{position:absolute;left:0;right:0;bottom:11%;text-align:center;z-index:3;opacity:clamp(0,calc(1 - var(--o)*4),1)}
+.d-pre .h2{text-shadow:0 4px 30px rgba(0,0,0,.7)}
+.d-pre .kick{display:inline-block;padding:.45rem 1rem;border-radius:999px;background:rgba(18,11,7,.6);border:1px solid rgba(233,185,73,.4)}
+.d-post{position:absolute;left:0;right:0;bottom:8%;z-index:3;transform-style:preserve-3d}
+.d-post .wrap{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;transform-style:preserve-3d}
+.d-txt{opacity:var(--a);transform:translateY(calc((1 - var(--a))*40px));max-width:36rem}
+.d-txt .h2{margin:.6rem 0 .8rem}
+.d-txt p{color:#e2dbcd;margin-bottom:1.4rem}
+.amen{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;max-width:27rem;justify-content:flex-end;transform-style:preserve-3d}
+.amen li{--t:clamp(0,calc((var(--p,0) - .6 - var(--k)*.026)*7),1);padding:.5rem 1rem;border-radius:999px;border:1px solid rgba(233,185,73,.45);background:rgba(15,10,6,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.85rem;opacity:var(--t);transform:translateZ(calc((1 - var(--t))*320px)) translateY(calc((1 - var(--t))*24px))}
+@media(max-width:900px){.amen{justify-content:flex-start}.d-post{bottom:120px}.door::after{width:60%}
+ .room3d::after{background:linear-gradient(0deg,rgba(10,7,5,.94) 0%,rgba(10,7,5,.8) 55%,rgba(10,7,5,.15) 88%)}}
+
+/* ===== 3. Rooms: a fanned deck of 3D cards ===== */
+.fan{height:230vh;background:var(--ink2);border-top:1px solid var(--line)}
+.fan .stage{display:flex;flex-direction:column;justify-content:center;gap:2.2rem;--f:clamp(0,calc((var(--p,0) - .04)*2.3),1)}
+.fan-head{text-align:center}
+.fan-head .h2{margin-bottom:.5rem}.fan-head .sub{margin:0 auto}
+.deck{position:relative;height:min(460px,58vh);perspective:1600px;--cw:min(285px,calc((100vw - 150px)/4))}
+.deck-in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc(var(--my,0)*-5deg)) rotateY(calc(var(--mx,0)*7deg));transition:transform .5s var(--ease)}
+.rc3{position:absolute;left:50%;top:0;width:var(--cw);margin-left:calc(var(--cw)/-2);border-radius:20px;overflow:hidden;background:var(--ink3);border:1px solid var(--line);display:flex;flex-direction:column;box-shadow:0 40px 80px -30px rgba(0,0,0,.85);
+ height:100%;transform:translateX(calc(var(--i)*(var(--cw) + 24px)*var(--f))) translateY(calc((1 - var(--f))*34px)) translateZ(calc((var(--f) - 1)*var(--d,0px) + var(--f)*(1.5 - var(--i)*var(--i)/1.5)*20px)) rotateY(calc(var(--i)*-11deg*var(--f))) rotateZ(calc(var(--i)*6deg*(1 - var(--f))));transition:border-color .3s}
+.rc3:hover{border-color:rgba(233,185,73,.6)}
+.rc3 .ph{position:relative;aspect-ratio:16/11;overflow:hidden;flex:none}
+.rc3 .ph img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:10px;left:10px;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .62rem;border-radius:999px;background:rgba(11,17,16,.78);border:1px solid var(--line);color:#e8e1d2}
+.rc3 .bd{padding:1.1rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.rc3 h3{font-size:1.75rem;line-height:1;font-weight:500}
+.rc3 p{color:var(--mute);font-size:.88rem;line-height:1.5}
+.rc3 .btn{margin-top:auto;height:42px;font-size:.86rem}
+.rc3.lux{background:linear-gradient(160deg,#3a2a0c,#17120a 62%);border-color:rgba(233,185,73,.42)}
+.rc3.lux .ph{display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,rgba(233,185,73,.38),transparent 66%)}
+.rc3.lux .ph img{width:52%;height:auto;object-fit:contain}
+.fan-note{text-align:center;color:var(--mute);font-size:.8rem;padding:0 20px}
+@media(max-width:900px){
+ .fan{height:auto}.fan .stage{position:relative;height:auto;padding:5rem 0}
+ .deck{height:auto;perspective:none}
+ .deck-in{position:relative;transform:none;display:grid;grid-auto-flow:column;grid-auto-columns:78vw;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 1rem;scrollbar-width:none}
+ .deck-in::-webkit-scrollbar{display:none}
+ .rc3{position:relative;left:auto;margin:0;width:auto;height:auto;transform:none;scroll-snap-align:center}
+}
+
+/* ===== 4. Walk-through corridor ===== */
+.cor{height:520vh;background:radial-gradient(ellipse at 50% 58%,#2b1e0e 0%,#120b07 72%)}
+.cor .stage{perspective:1100px;perspective-origin:50% 46%}
+.cor-head{position:absolute;left:0;right:0;top:15%;text-align:center;z-index:2;opacity:clamp(0,calc(1 - var(--p,0)*9),1);padding:0 20px}
+.cor-head .sub{margin:0 auto}
+.cor-floor{position:absolute;left:-60%;right:-60%;bottom:-6%;height:62%;transform:rotateX(78deg);transform-origin:50% 100%;
+ background:repeating-linear-gradient(90deg,rgba(233,185,73,.1) 0 1px,transparent 1px 130px),repeating-linear-gradient(0deg,rgba(233,185,73,.1) 0 1px,transparent 1px 130px);
+ background-position:0 calc(var(--p,0)*5200px);-webkit-mask-image:linear-gradient(0deg,#000 10%,transparent 85%);mask-image:linear-gradient(0deg,#000 10%,transparent 85%)}
+.cor-world{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.cf{position:absolute;left:0;top:0;width:min(540px,44vw);margin:0;will-change:transform,opacity}
+.cf img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;box-shadow:0 50px 90px -30px rgba(0,0,0,.9);border:1px solid rgba(233,185,73,.28)}
+.cf.tall{width:min(400px,34vw)}.cf.tall img{aspect-ratio:3/4}
+.cf figcaption{margin-top:1rem}
+.cf figcaption b{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(1.5rem,2.4vw,2.1rem);font-weight:500;line-height:1.05}
+.cf figcaption span{color:var(--mute);font-size:.9rem}
+.cor-end{position:absolute;left:0;right:0;bottom:12%;text-align:center;z-index:2;opacity:clamp(0,calc((var(--p,0) - .9)*10),1)}
+@media(max-width:760px){.cf{width:72vw}.cf.tall{width:58vw}.cor{height:460vh}}
+
+/* ===== 5. Gallery ring ===== */
+.ringsec{height:240vh;background:var(--ink2);border-top:1px solid var(--line)}
+.ringsec .stage{display:flex;flex-direction:column;justify-content:center;gap:1rem;perspective:1700px}
+.ring-head{text-align:center;position:relative;z-index:2}
+.ring-head .sub{margin:0 auto}
+.ring-wrap{position:relative;height:min(440px,52vh);transform-style:preserve-3d;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ring-wrap.grab{cursor:grabbing}
+.ring{position:absolute;left:50%;top:50%;transform-style:preserve-3d;--rw:min(250px,40vw)}
+.ring button{position:absolute;left:0;top:0;width:var(--rw);aspect-ratio:4/5;margin:calc(var(--rw)*-.625) 0 0 calc(var(--rw)/-2);border-radius:16px;overflow:hidden;border:1px solid rgba(233,185,73,.32);box-shadow:0 30px 60px -25px rgba(0,0,0,.9);background:var(--ink3)}
+.ring button img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+
+/* ===== Reduced motion: no pinning, everything shown at rest ===== */
+.rm [data-pin]{height:auto!important}
+.rm [data-pin]>.stage{position:relative;height:auto;min-height:100svh}
+.rm .h3 .stage,.rm .doors .stage{height:100svh}
+.rm .cor .stage{perspective:none;padding:9rem 0 5rem}
+.rm .cor-head{position:relative;top:auto;margin-bottom:3rem}
+.rm .cor-floor,.rm .cor-end{display:none}
+.rm .cor-world{position:relative;left:auto;top:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;width:min(1280px,100% - 40px);margin:0 auto}
+.rm .cf,.rm .cf.tall{position:relative;width:auto;transform:none!important;opacity:1!important;visibility:visible!important}
+.rm .ringsec .stage{padding:7rem 0}
+.rm .ring-wrap{height:auto;cursor:auto}
+.rm .ring{position:relative;left:auto;top:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;width:min(1280px,100% - 40px);margin:0 auto}
+.rm .ring button{position:relative;margin:0;width:auto;transform:none!important;opacity:1!important}
