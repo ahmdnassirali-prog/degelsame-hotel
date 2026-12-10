@@ -107,7 +107,7 @@ function fallback() { const f = $('.h3-fallback'); if (f && f.dataset.src) f.src
 
 if (!webglOK()) fallback();
 else {
-  import('./towers.js')
+  import('./towers.js?v=20261210b')
     .then(({ createTowers }) => {
       towers = createTowers(canvas);
       canvas.classList.add('on');

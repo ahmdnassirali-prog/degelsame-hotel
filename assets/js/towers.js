@@ -221,6 +221,80 @@ export function createTowers(canvas, opts = {}) {
   const starMat = pts(stars, 2.2, 0xfff4dc, false);
   starMat.fog = false; cityLights.fog = true;
 
+  /* ---------- painted sky: gradient dome + high-resolution cloud backdrop ---------- */
+  // Sky colour by elevation (degrees above the horizon), shared by the dome and the backdrop.
+  const STOPS = [[-90, [42, 29, 28]], [-4, [122, 82, 70]], [0, [248, 196, 128]], [2, [240, 162, 106]], [6, [205, 126, 110]],
+    [12, [146, 96, 128]], [21, [84, 66, 122]], [38, [40, 50, 104]], [90, [14, 21, 46]]];
+  const skyAt = (e) => {
+    for (let i = 1; i < STOPS.length; i++) if (e <= STOPS[i][0]) {
+      const [e0, c0] = STOPS[i - 1], [e1, c1] = STOPS[i], t = (e - e0) / (e1 - e0);
+      return c0.map((v, k) => Math.round(v + (c1[k] - v) * t));
+    }
+    return STOPS[STOPS.length - 1][1];
+  };
+  const DOME_H = 256;
+  const domeTex = tex(8, DOME_H, (g, W, H) => {
+    for (let y = 0; y < H; y++) { const [r, gg, bb] = skyAt(90 - (y / H) * 180); g.fillStyle = `rgb(${r},${gg},${bb})`; g.fillRect(0, y, W, 1); }
+  });
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(780, 32, 16),
+    new THREE.MeshBasicMaterial({ map: domeTex, side: THREE.BackSide, fog: false, depthWrite: false, toneMapped: false }));
+  dome.renderOrder = -2; scene.add(dome);
+
+  // The backdrop: a cylinder arc 150° wide, from 6° below to 42° above the horizon, behind the hotel.
+  const BR = 700, ARC = (150 * Math.PI) / 180, E0 = -6, E1 = 42;
+  const yAt = (e) => BR * Math.tan((e * Math.PI) / 180);
+  const BW = mobile ? 1536 : 2560, BH = mobile ? 640 : 1024;
+  const eAtRow = (row) => (Math.atan(L(yAt(E1), yAt(E0), row / BH) / BR) * 180) / Math.PI;
+  const rowAtE = (e) => ((yAt(E1) - yAt(e)) / (yAt(E1) - yAt(E0))) * BH;
+  const pxPerDeg = BW / 150;
+  const cloudTex = tex(BW, BH, (g, W, H) => {
+    for (let y = 0; y < H; y++) { const [r, gg, bb] = skyAt(eAtRow(y)); g.fillStyle = `rgb(${r},${gg},${bb})`; g.fillRect(0, y, W, 1); }
+    const sunX = 0.62 * W, sunY = rowAtE(1.2);
+    const sg = g.createRadialGradient(sunX, sunY, 0, sunX, sunY, H * 0.55);
+    sg.addColorStop(0, 'rgba(255,236,190,1)'); sg.addColorStop(0.05, 'rgba(255,214,150,.85)'); sg.addColorStop(0.3, 'rgba(255,170,110,.28)'); sg.addColorStop(1, 'rgba(255,150,100,0)');
+    g.fillStyle = sg; g.fillRect(0, 0, W, H);
+    const blob = (x, y, rx, ry, rgba) => {
+      const r = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+      r.addColorStop(0, `rgba(${rgba[0]},${rgba[1]},${rgba[2]},${rgba[3]})`); r.addColorStop(0.6, `rgba(${rgba[0]},${rgba[1]},${rgba[2]},${rgba[3] * 0.55})`); r.addColorStop(1, `rgba(${rgba[0]},${rgba[1]},${rgba[2]},0)`);
+      g.save(); g.translate(x, y); g.scale(rx, ry); g.fillStyle = r; g.beginPath(); g.arc(0, 0, 1, 0, Math.PI * 2); g.fill(); g.restore();
+    };
+    const N = mobile ? 30 : 46;
+    for (let c = 0; c < N; c++) {
+      const e = 2.5 + Math.pow(rnd(), 1.4) * 30;          // more clouds low in the sky, as in a real sunset
+      const cx = (0.04 + rnd() * 0.92) * W, cy = rowAtE(e);
+      const size = (0.45 + e / 26) * pxPerDeg;            // higher clouds look bigger (closer)
+      const len = size * (5 + rnd() * 9), thick = size * (0.7 + rnd() * 0.8);
+      const sun = Math.max(0, 1 - Math.hypot((cx - sunX) / (W * 0.32), (cy - sunY) / (H * 0.9)));
+      const puffs = 8 + (len / size) * 1.6 | 0;
+      for (let i = 0; i < puffs; i++) {                    // shadowed body: cool plum-grey, darker on top
+        const x = cx + (rnd() - 0.5) * len, y = cy - rnd() * thick * 0.6;
+        const rx = size * (1.2 + rnd() * 2.2), ry = rx * (0.32 + rnd() * 0.2);
+        blob(x, y, rx, ry, [112 + e, 82 + e * 0.6, 126 + e * 0.8 | 0, 0.36]);
+      }
+      for (let i = 0; i < puffs * 0.8; i++) {              // sunlit underside: gold near the sun, rose further away
+        const x = cx + (rnd() - 0.5) * len * 0.95, y = cy + thick * (0.05 + rnd() * 0.25);
+        const rx = size * (0.8 + rnd() * 1.6), ry = rx * (0.18 + rnd() * 0.12);
+        blob(x, y, rx, ry, [255, 150 + sun * 80 | 0, 110 + sun * 40 | 0, Math.min(0.85, 0.25 + sun * 0.55)]);
+      }
+      for (let i = 0; i < 3; i++) {                        // bright rim catching the last light
+        const x = cx + (rnd() - 0.5) * len * 0.6, y = cy + thick * 0.28;
+        blob(x, y, size * (1 + rnd()), size * 0.14, [255, 226 + sun * 20 | 0, 180, 0.2 + sun * 0.5]);
+      }
+    }
+    // fade the left and right edges into the dome
+    g.globalCompositeOperation = 'destination-in';
+    const fade = g.createLinearGradient(0, 0, W, 0);
+    fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(0.1, 'rgba(0,0,0,1)'); fade.addColorStop(0.9, 'rgba(0,0,0,1)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = fade; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
+  });
+  cloudTex.wrapS = THREE.ClampToEdgeWrapping;
+  const backdrop = new THREE.Mesh(
+    new THREE.CylinderGeometry(BR, BR, yAt(E1) - yAt(E0), 96, 1, true, Math.PI - ARC / 2, ARC),
+    new THREE.MeshBasicMaterial({ map: cloudTex, side: THREE.BackSide, transparent: true, fog: false, depthWrite: false, toneMapped: false }));
+  backdrop.geometry.translate(0, (yAt(E1) + yAt(E0)) / 2, 0);
+  backdrop.renderOrder = -1; scene.add(backdrop);
+  const sky = { materials: [dome.material, backdrop.material], follow(c) { dome.position.copy(c.position); backdrop.position.set(c.position.x, c.position.y, c.position.z); } };
+
   /* ---------- lights ---------- */
   const hemi = new THREE.HemisphereLight(0xffe4c2, 0x3a2a24, 1.4); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffbd80, 3.2); sun.position.set(-55, 38, 60); scene.add(sun);
@@ -234,8 +308,8 @@ export function createTowers(canvas, opts = {}) {
 
   /* ---------- camera path ---------- */
   const keys = (wide) => [
-    { p: 0,    az: 28,  el: 8,   d: wide ? 104 : 150, tx: wide ? -11 : 1.8, ty: wide ? 17 : -6 },
-    { p: 0.55, az: -22, el: 30,  d: wide ? 82 : 118, tx: wide ? -2 : 1.8, ty: wide ? 18 : 4 },
+    { p: 0,    az: 28,  el: 8,   d: wide ? 92 : 132, tx: wide ? -10 : 1.8, ty: wide ? 17 : -4 },
+    { p: 0.55, az: -22, el: 28,  d: wide ? 70 : 102, tx: wide ? -2 : 1.8, ty: wide ? 17 : 5 },
     { p: 1,    az: 0,   el: 4.2, d: 12.5,            tx: 0,               ty: 4.4 },
   ];
   let K = keys(true);
@@ -266,7 +340,8 @@ export function createTowers(canvas, opts = {}) {
     moon.intensity = L(0, 0.35, night);
     scene.environmentIntensity = L(1, 0.4, night);
     renderer.toneMappingExposure = L(1.0, 1.15, night);
-    scene.fog.color.setRGB(L(0.17, 0.05, night), L(0.12, 0.05, night), L(0.16, 0.1, night));
+    scene.fog.color.setRGB(L(0.42, 0.035, night), L(0.25, 0.035, night), L(0.2, 0.07, night));
+    sky.materials.forEach(m => m.color.setRGB(L(1, 0.12, night), L(1, 0.14, night), L(1, 0.3, night)));
     ups.forEach(l => (l.intensity = L(0, 40, night)));
     for (const o of lightables) {
       const lit = C((night * 1.35 - o.order * 0.9 - 0.08) * 5);
@@ -279,6 +354,7 @@ export function createTowers(canvas, opts = {}) {
     const blink = (Math.sin(t * 3) > 0.2) ? 1 : 0.15;
     beaconGlow.material.opacity = blink * L(0.35, 1, night);
     place(p, t, mx, my);
+    sky.follow(cam);
     renderer.render(scene, cam);
   }
 
